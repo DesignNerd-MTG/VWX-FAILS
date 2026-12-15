@@ -1,8 +1,14 @@
+# VWX FAILS 2.0.2
+
+**[Download the Windows installer](https://github.com/DesignNerd-MTG/VWX-FAILS/raw/main/dist/VWX-FAILS-2.0.2.exe)** · [Installation and rollback](INSTALL.md) · [Release notes](RELEASE-2.0.2.md)
+
+Quit Vectorworks 2027, run the installer, choose your workspace and click **Install 11 commands**. Reopen that workspace to find **VWX FAILS**. Use the installer again to roll back. Use the standard Windows user folder and remove conflicting shared copies first.
+
 VWX FAILS
 VECTORWORKS FIXES, AUTOMATION, INSPECTION & LIBRARY SCRIPTS
 
-Package date: 2026-11-09
-Collection release: VWX FAILS 2.0.1
+Package date: 2026-12-14
+Collection release: VWX FAILS 2.0.2
 vibed by Chuckles
 
 ========================================================================
@@ -32,6 +38,9 @@ order:
 REPOSITORY LAYOUT
 -----------------
 
+    installer/ and dist/
+        Windows setup source and packaged offline installer.
+
     src/
         Canonical, human-readable Python source for every published tool.
 
@@ -52,7 +61,7 @@ automatically update its .vsm counterpart.
 VERSIONING
 ----------
 
-VWX FAILS 2.0.1 is the collection release. Each tool keeps its own independent
+VWX FAILS 2.0.2 is the collection release. Each tool keeps its own independent
 version number.
 
 Every published source/VSM pair uses the same versioned base filename:
@@ -64,7 +73,7 @@ The version in a filename identifies that tool, not the overall collection.
 PACKAGE_MANIFEST.txt records the complete pairing and file checksums.
 
 
-PATCH RELEASE 2.0.1
+HISTORY • PATCH RELEASE 2.0.1
 -------------------
 
 This release changes three tools:
@@ -92,7 +101,7 @@ See VALIDATION.md for coverage and the duplicate-drawing acceptance checklist.
 GENERAL USE / INSTALLATION
 --------------------------
 
-These files contain Python code intended to run inside Vectorworks.
+The following manual alternatives are for developers.
 
 For complete installation and update instructions, see INSTALL.md.
 

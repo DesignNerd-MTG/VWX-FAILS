@@ -1,0 +1,3 @@
+/src/*.py -text
+/plug-ins/*.vsm binary
+/dist/*.exe binary

@@ -1,3 +1,20 @@
+# VWX FAILS 2.0.2 validation
+
+From the repository root on 64-bit Windows with Python 3 and .NET Framework 4.8 run
+
+```
+python -m unittest discover -s tests -v
+python installer/build.py
+```
+
+The build checks the VSM hashes and order, compiles the offline executable and runs tests in a disposable profile. Run on a machine with Vectorworks 2027 to include local workspace files in the read-only tests. The compiler generates a new assembly ID on each build. The manifest identifies the published binary.
+
+The release machine passed 22 Python tests plus Windows install, simulated mid-write failure, upgrade, shortcut preservation, repeat install, changed-file protection and rollback checks. Seven stock and seven user VWW files passed in-memory menu ordering, uniqueness, unchanged unrelated sections and repeat patch checks. No user workspaces are distributed.
+
+The XML and VSM identifiers were checked against local 2027 files. This is a direct workspace file edit. Loading the menu, launching the eleven commands in Vectorworks and observing a restart remain unverified. To check, use a duplicate workspace, restart twice, compare shortcuts, open Notes and exercise the remaining tools on a disposable drawing. Roll back with Vectorworks closed.
+
+## Previous release
+
 VWX FAILS 2.0.1 VALIDATION
 ========================
 

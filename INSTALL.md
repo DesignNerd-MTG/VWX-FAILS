@@ -1,49 +1,28 @@
-VWX FAILS
-INSTALLATION AND DEPLOYMENT
+# Install VWX FAILS 2.0.2 on Windows
 
-Package date: 2026-11-09
-Collection release: VWX FAILS 2.0.1
+1. Start Vectorworks 2027 at least once, then quit it. If your workgroup already supplies these commands, resolve those copies first. Setup never edits shared folders.
+2. [Download VWX-FAILS-2.0.2.exe](https://github.com/DesignNerd-MTG/VWX-FAILS/raw/main/dist/VWX-FAILS-2.0.2.exe) from GitHub. This unsigned x64 executable contains all eleven VSMs. No administrator rights or Python installation required. Check its SHA-256 against PACKAGE_MANIFEST.txt if prompted by Windows.
+3. Run it, choose **your workspace** and click **Install 11 commands**. Spotlight is the default selection. Restart Vectorworks and select the same name under **Tools → Workspaces**.
+4. Open **VWX FAILS** and try **99_CHUCKLES NOTES**. Test drawing changes on a copy.
 
-========================================================================
-WHICH FILES SHOULD I USE?
-========================================================================
+## Scope and upgrades
 
-Most users should install the ready-made VSM files from:
+Supports the standard user folder `%APPDATA%\Nemetschek\Vectorworks\2027` and stock workspaces under `%ProgramFiles%\Vectorworks 2027\Workspaces`. For a shared workspace, first duplicate it locally in Vectorworks. Do not use setup with a redirected Vectorworks user folder.
 
-    plug-ins/
+Setup uses the local workspace if present, otherwise creates a user copy of the stock workspace. Only the chosen workspace menu changes. Run again for other workspaces. Existing placements of these eleven commands move into VWX FAILS. Existing definitions and shortcuts remain. Unrelated commands stay in place.
 
-The editable Python source lives in:
+Run the new installer to upgrade. It matches VSMs by internal name anywhere under the local Plug-ins folder, backs up matching files including local edits, and installs one copy per command using the internal name as the filename. Manually renamed internal commands cannot be identified. Plug-in updates affect all workspaces for this user.
 
-    src/
+## Undo
 
-The Python files are the canonical source. Each VSM is a deployed copy of the
-matching source prepared as a Vectorworks menu command.
+Quit Vectorworks. Reopen setup and click **Roll back last install**. Confirm the latest backup, regardless of the workspace selected. Repeat for earlier changes. An identical reinstall does not consume a rollback step. If files changed later, setup warns before replacing those files and saves their current bytes in a recovery folder. This restores whole files, including the workspace if it was changed.
 
+Backups live under `VWX FAILS Backups` inside the user folder. Keep these folders. Each XML journal maps entries in order to 0.bak, 1.bak and so on. A dash in the before field means the file did not exist. Setup attempts automatic restoration after a write error. After a power loss, keep Vectorworks closed and run rollback before retrying.
 
-========================================================================
-INSTALL THE VSM PLUG-INS
-========================================================================
-
-1. Close Vectorworks.
-2. Copy the desired .vsm files from plug-ins/ into the Plug-ins folder inside
-   the Vectorworks user folder or the applicable Vectorworks workgroup folder.
-3. Reopen Vectorworks.
-4. Open the Workspace Editor.
-5. Add the VWX FAILS commands to the desired menu in the active workspace.
-6. Save the workspace and test the commands in a duplicate drawing.
-
-For 2.0.1, update Resource Auditor, MINDREADER, Fixture Type to New Layer, and
-CHUCKLES NOTES. Retire each older versioned file rather than leaving both
-versions in the Plug-ins folder. The remaining seven commands are unchanged.
-
-If an older copy of a command is already installed, replace that deployed VSM
-with the newer matching file. Keep only one active copy of each command across
-the user and workgroup Plug-ins folders to avoid duplicate commands.
+## Manual alternatives and plug-in maintenance
 
 
-========================================================================
-USE THE PYTHON SOURCE AS SCRIPT RESOURCES
-========================================================================
+### Python script resources
 
 1. Open or create a Vectorworks script palette.
 2. Create one Python Script Resource for each desired tool.

@@ -23,7 +23,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
         manifest = (ROOT / "PACKAGE_MANIFEST.txt").read_text(encoding="utf-8")
         rows = re.findall(r"^((?:src|plug-ins)/.+)  ([a-f0-9]{64})$", manifest, re.M)
         paths = [path for path, _ in rows]
-        expected = {str(p.relative_to(ROOT)) for folder, suffix in
+        expected = {p.relative_to(ROOT).as_posix() for folder, suffix in
                     (("src", "*.py"), ("plug-ins", "*.vsm"))
                     for p in (ROOT / folder).glob(suffix)}
         self.assertEqual(len(rows), 22)

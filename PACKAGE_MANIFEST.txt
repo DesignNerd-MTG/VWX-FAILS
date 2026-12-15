@@ -1,13 +1,11 @@
-VWX FAILS 2.0.1 - PUBLISHED SOURCE + VSM PACK 1-10, 99
-Package date: 2026-11-09
+VWX FAILS 2.0.2 - WINDOWS INSTALLER
+Package date: 2026-12-14
 
-Eleven published Python sources and eleven matching Vectorworks VSM plug-ins.
+The eleven Python sources and matching VSM exports are unchanged from 2.0.1.
+The order of the VSM entries defines the installer menu order.
 
-Three tool fixes plus the updated CHUCKLES NOTES are included in this patch.
-Each source/VSM pair has the same descriptive basename and independent tool
-version. Changed VSMs re-embed the final source while preserving command
-metadata and icons. The other seven pairs are unchanged. See VALIDATION.md
-for automated coverage and remaining native Vectorworks acceptance checks.
+INSTALLER SHA256:
+dist/VWX-FAILS-2.0.2.exe  15f22f2b5091d303a4f9e32d06a38b765d6416c59cacf74c7a9a231b3910119e
 
 SOURCE SHA256:
 src/1 RESOURCE AUDITOR v2.7.1.py  d270b7a4dcc5d8435a8edb40b95330ecc4e24b77cddf337fdcdb6e5a043dbd5c
